@@ -116,7 +116,9 @@ class HiQ:
             retrieved_docs = initial_docs
         else:
             answer, beam_history, beam_graph, retrieved_docs = self._multi_hop(query)
-            recall_k = self.eval_recall(gold_docs, retrieved_docs)
+            # retrieved_docs is pooled over every node-level query and ranked by score;
+            # score the top-k so the budget matches the single-hop branch.
+            recall_k = self.eval_recall(gold_docs, retrieved_docs[: self.retrieve_topk])
             result_entry: Dict[str, Any] = {
                 "original_query": query,
                 "pred_answer": answer,
