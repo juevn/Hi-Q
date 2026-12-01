@@ -127,16 +127,15 @@ class LLMInference:
         self,
         system_prompt: str,
         user_prompt: str,
-        schema: dict,
         sampling_overrides: Optional[Dict[str, Any]] = None,
     ) -> Any:
         if "gpt" in self.llm_model_name:
             return self.inference_gpt(
-                system_prompt, user_prompt, schema, sampling_overrides
+                system_prompt, user_prompt, sampling_overrides
             )
         elif self.llm_model_name == "llama":
             return self.inference_llama(
-                system_prompt, user_prompt, schema, sampling_overrides
+                system_prompt, user_prompt, sampling_overrides
             )
         else:
             raise ValueError(f"Unknown LLM model name: {self.llm_model_name}")
