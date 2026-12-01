@@ -195,7 +195,7 @@ Per-benchmark results are written to:
 - `outputs/<benchmark>/qa_results.json` — merged on the main process
 - `outputs/<benchmark>/retrieved_results.json` — merged on the main process
 
-For multi-query methods like Hi-Q, passages are pooled across all node-level queries, deduplicated by highest embedding score, and globally re-ranked before computing Recall@k, so the evaluation budget $k$ is held fixed across methods.
+For multi-query methods like Hi-Q, passages are pooled across all node-level queries and deduplicated by highest embedding score, and Recall@k is computed over this pooled set. Here $k$ bounds each retrieval call rather than the size of the pool, so methods that issue more calls retrieve more passages at the same nominal $k$; the paper reports retrieval volume alongside recall for this reason.
 
 Retrieval embedding cache:
 
